@@ -170,7 +170,7 @@
 
   <!-- Footer -->
   <footer>
-    <p data-i18n="footerTitle">© 2025 شركة الباشا - جميع الحقوق محفوظة</p>
+    <p data-i18n="footerTitle">© 2027 شركة الباشا - جميع الحقوق محفوظة</p>
     <p data-i18n="footerSubtitle">المستلزمات الصحية – الجودة والموثوقية في منتجاتنا</p>
     <div class="social">
       <a href="https://www.facebook.com/share/19XM4ZZgdj/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook-f"></i></a>
@@ -206,9 +206,9 @@
   ar:{
     changeLang:"تغيير اللغة",
     name:"شركة الباشا",
-    title:"المستلزمات الصحية",
-    description:"نحن في شركة الباشا نفخر بتقديم أفضل المستلزمات الصحية...",
-    about:"رؤيتنا هي تحسين جودة حياتكم من خلال توفير منتجات صحية موثوقة ودائمة...",
+    title:"رؤيتنا",
+    description:"نحن في شركة الباشا نفخر بتقديم أفضل المستلزمات الصحية التي تجمع بين الجودة العالية والتصميم العصري. نلتزم بتقديم حلول مبتكرة وموثوقة لتحسين جودة حياتكم وضمان بيئة صحية وآمنة.",
+    about:"تحسين جودة حياتكم من خلال توفير منتجات صحية موثوقة ودائمة، مما يضمن لكم بيئة صحية وآمنة في كل مكان.",
     locationTitle:"موقعنا",
     contactTitle:"تواصل معنا",
     call:"الهاتف للتواصل",
@@ -216,7 +216,7 @@
     facebook:"فيسبوك",
     facebookFollow:"تابعنا للجديد",
     email:"البريد الإلكتروني",
-    footerTitle:"© 2025 شركة الباشا - جميع الحقوق محفوظة",
+    footerTitle:"© {year} شركة الباشا - جميع الحقوق محفوظة",
     footerSubtitle:"المستلزمات الصحية – الجودة والموثوقية في منتجاتنا",
     status:"جاهزون لخدمتكم",
     chooseAction:"اختر الإجراء",
@@ -232,9 +232,9 @@
   en:{
     changeLang:"Change Language",
     name:"Al Basha Company",
-    title:"Health Supplies",
-    description:"At Al Basha Company, we are proud to provide the best health supplies...",
-    about:"Our vision is to improve your quality of life by providing reliable health products...",
+    title:"Our Vision",
+    description:"At Al Basha Company, we take pride in offering the finest sanitary wares, combining high quality with modern design. We are committed to innovative, reliable solutions that improve your quality of life and ensure a healthy, safe environment.",
+    about:"To improve your quality of life with reliable, long-lasting sanitary products that ensure a healthy, safe environment everywhere.",
     locationTitle:"Our Location",
     contactTitle:"Contact Us",
     call:"Phone Number",
@@ -242,8 +242,8 @@
     facebook:"Facebook",
     facebookFollow:"Follow us for updates",
     email:"Email",
-    footerTitle:"© 2025 Al Basha Company - All Rights Reserved",
-    footerSubtitle:"Health Supplies – Quality & Reliability in Our Products",
+    footerTitle:"© {year} Al Basha Company - All Rights Reserved",
+    footerSubtitle:"Sanitary Wares – Quality & Reliability in Our Products",
     status:"Ready to serve you",
     chooseAction:"Choose Action",
     callAction:"📞 Call",
@@ -258,9 +258,9 @@
   he:{
     changeLang:"שנה שפה",
     name:"חברת אל באשה",
-    title:"ציוד בריאות",
-    description:"בחברת אל באשה אנו גאים לספק את ציוד הבריאות הטוב ביותר...",
-    about:"החזון שלנו הוא לשפר את איכות חייכם על ידי מתן מוצרים אמינים...",
+    title:"החזון שלנו",
+    description:"בחברת אל באשה אנו גאים להציע את הכלים הסניטריים הטובים ביותר, המשלבים איכות גבוהה ועיצוב מודרני. אנו מחויבים לפתרונות חדשניים ואמינים לשיפור איכות חייכם ולהבטחת סביבה בריאה ובטוחה.",
+    about:"לשפר את איכות חייכם באמצעות מוצרים סניטריים אמינים ועמידים, המבטיחים סביבה בריאה ובטוחה בכל מקום.",
     locationTitle:"המיקום שלנו",
     contactTitle:"צור קשר",
     call:"טלפון ליצירת קשר",
@@ -268,8 +268,8 @@
     facebook:"פייסבוק",
     facebookFollow:"עקבו אחרינו לעדכונים",
     email:"אימייל",
-    footerTitle:"© 2025 חברת אל באשה - כל הזכויות שמורות",
-    footerSubtitle:"ציוד בריאות – איכות ואמינות במוצרים שלנו",
+    footerTitle:"© {year} חברת אל באשה - כל הזכויות שמורות",
+    footerSubtitle:"כלים סניטריים – איכות ואמינות במוצרים שלנו",
     status:"מוכנים לשרת אתכם",
     chooseAction:"בחר פעולה",
     callAction:"📞 התקשר",
@@ -290,10 +290,13 @@
     menu.querySelectorAll("button").forEach(b=>{
       b.addEventListener("click",()=>{const lang=b.getAttribute("data-lang");applyTranslations(lang);menu.classList.remove("show");});
     });
+    // سنة الحقوق تلقائية، وأقل سنة تظهر هي 2027
+    const copyrightYear=Math.max(2027,new Date().getFullYear());
+    document.querySelector('[data-i18n="footerTitle"]').textContent=translations.ar.footerTitle.replace("{year}",copyrightYear);
     function applyTranslations(lang){
       document.querySelectorAll("[data-i18n]").forEach(el=>{
         const key=el.getAttribute("data-i18n");
-        if(translations[lang][key]) el.textContent=translations[lang][key];
+        if(translations[lang][key]) el.textContent=translations[lang][key].replace("{year}",copyrightYear);
       });
       document.documentElement.lang=lang;
       document.documentElement.dir=(lang==="en")?"ltr":"rtl";
