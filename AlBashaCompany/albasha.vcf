@@ -1,13 +1,21 @@
 BEGIN:VCARD
 VERSION:3.0
+N:;Al Basha Company;;;
 FN:Al Basha Company
 ORG:Al Basha Company - المستلزمات الصحية
 TEL;TYPE=work,voice:+97022248444
 TEL;TYPE=cell,voice:+970599300688
 TEL;TYPE=cell,voice:+970599300588
-EMAIL;TYPE=work:info@albashacompany.com
-URL:https://albashaco.ps/
-ADR;TYPE=work:;;Halhul - Hebron;Palestine
+EMAIL;TYPE=work:info@albashaco.ps
+URL:https://www.albashaco.ps
+item1.URL:https://albasha-shop.pages.dev/ar
+item1.X-ABLabel:المتجر الإلكتروني
+item2.URL:https://www.facebook.com/share/19XM4ZZgdj/
+item2.X-ABLabel:Facebook
+item3.URL:https://www.instagram.com/albasha.company_
+item3.X-ABLabel:Instagram
+item4.URL:https://www.tiktok.com/@albashaco
+item4.X-ABLabel:TikTok
+ADR;TYPE=work:;;;Halhul;Hebron;;Palestine
 NOTE:نحن في شركة الباشا نفخر بتقديم أفضل المستلزمات الصحية التي تجمع بين الجودة العالية والتصميم العصري.
 END:VCARD
-
